@@ -1,0 +1,20 @@
+# Secrets (API key)
+.env
+.env.*
+
+# Data
+contactos/
+data/
+*.xlsx
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Editor / OS
+.vscode/
+Thumbs.db
