@@ -3,7 +3,8 @@
 .env.*
 
 # Data
-contactos/
+contacts/
+results/
 data/
 *.xlsx
 *.csv
@@ -18,3 +19,7 @@ __pycache__/
 # Editor / OS
 .vscode/
 Thumbs.db
+
+# Notas pessoais
+*.docx
+~$*
