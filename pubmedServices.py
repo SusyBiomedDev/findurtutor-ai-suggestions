@@ -4,7 +4,7 @@ import time  # serve para fazer pausas entre pedidos
 import re  # expressões regulares, neste caso para encontrar emails no texto
 from pathlib import Path  # trata de caminhos de pastas e ficheiros
 
-Entrez.email = input("What's the email?: ")
+Entrez.email = input("What's the email?: ") #mudar para um valor fixo por causa das regras do NCBI
 
 
 def search_pubmed(keyword, max_results=100):
@@ -18,7 +18,7 @@ def search_pubmed(keyword, max_results=100):
 def ask_publication_years():
     # Pergunta o ano ou intervalo de anos. Aceita "2024" ou "2020-2024"
     # Se carregares Enter sem escrever nada, não filtra por ano
-    answer = input("Publication year (ex.: 2024 ou 2020-2024) [Enter = all]: ").strip()
+    answer = input("Publication year (e.g. 2024 or 2020-2024) [Enter = all]: ").strip()
     if not answer:
         return ""
     if "-" in answer:
@@ -75,14 +75,14 @@ def extract_corresponding_authors(keyword, batch_size=50, max_batches=100, targe
                             full_name = author.get("ForeName", "") + " " + author.get("LastName", "")
                             # As chaves são os nomes das colunas no Excel
                             results.append({
-                                "Título": title,
-                                "Nome": full_name,
+                                "Title": title,
+                                "Full Name": full_name,
                                 "Email": email,
                                 "PMID": pmid,
                                 "DOI": doi
                             })
 
-        print(f"Lote {n + 1}: {len(results)} contactos até agora")
+        print(f"Batch {n + 1}: {len(results)} contacts so far")
 
         if len(results) >= target:
             break
@@ -101,15 +101,15 @@ def prepare(articles, return_path=False):
         last = parts[-1] if len(parts) > 1 else ""
         return pd.Series([first, last])
 
-    df[["First Name", "Last Name"]] = df["Nome"].apply(split_name)
-    df_final = df[["First Name", "Last Name", "Email", "Título", "PMID", "DOI"]]
+    df[["First Name", "Last Name"]] = df["Full Name"].apply(split_name)
+    df_final = df[["First Name", "Last Name", "Email", "Title", "PMID", "DOI"]]
 
     # Define o caminho da pasta com base na pasta do projeto
-    contacts_dir = Path(__file__).resolve().parent / "contactos"
+    contacts_dir = Path(__file__).resolve().parent / "contacts"
     contacts_dir.mkdir(exist_ok=True)
 
-    # Cria nome automático tipo contactos1.xlsx, 2, 3...
-    base_name = "contactos"
+    # Cria nome automático tipo contacts1.xlsx, 2, 3...
+    base_name = "contacts"
     extension = ".xlsx"
     counter = 1
 
@@ -121,14 +121,14 @@ def prepare(articles, return_path=False):
         counter += 1
 
     df_final.to_excel(output_path, index=False)
-    print(f" Ficheiro criado: {output_path}")
+    print(f" File created: {output_path}")
 
     if return_path:
         return output_path
 
 
 if __name__ == "__main__":
-    keyword = input("PubMed Keyword: ").strip()
+    keyword = input("PubMed keyword: ").strip()
     year_filter = ask_publication_years()
-    articles = extract_corresponding_authors(keyword + year_filter, batch_size=50, max_batches=200, target=1000)
+    articles = extract_corresponding_authors(keyword + year_filter, batch_size=50, max_batches=200, target=300)
     prepare(articles)
