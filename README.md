@@ -72,7 +72,8 @@ Each one reads the most recent file created by the previous step.
 ## Limitations and next steps
 - Few features: author h-index, article type or funding could improve the model.
 - At most 50 articles per researcher are fetched from OpenAlex.
-
+- Next steps:
+    This is an initial prototype. Integration into the FindUrTutor app still requires: automatic model selection, background execution, removal of manual input and intermediate Excel files, saving the trained model, automated tests, parallel API requests
 ## Tech stack
 - Python, pandas, scikit-learn, Biopython, requests
 
