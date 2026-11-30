@@ -47,8 +47,8 @@ def get_orcid_names(orcid):
         headers={"Accept": "application/json", "Authorization": f"Bearer {get_token()}"},
         timeout=30,
     )
-    if r.status_code == 404:
-        return []  # o ORCID não existe
+    if r.status_code in (404, 409, 410):
+        return []  # o ORCID não existe, foi desativado ou foi fundido noutro
     r.raise_for_status()
     person = r.json()
     name = person.get("name") or {}
@@ -73,8 +73,8 @@ def get_orcid_affiliations(orcid, current_only=False):
         headers={"Accept": "application/json", "Authorization": f"Bearer {get_token()}"},
         timeout=30,
     )
-    if r.status_code == 404:
-        return []  # o ORCID não existe
+    if r.status_code in (404, 409, 410):
+        return []  # o ORCID não existe, foi desativado ou foi fundido noutro
     r.raise_for_status()
 
     affiliations = []

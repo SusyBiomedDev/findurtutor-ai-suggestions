@@ -134,15 +134,15 @@ for name, model in models.items():
     print(f"{name:<20}{mae:>8.3f}{rmse:>8.3f}{r2:>8.3f}{mae_citations:>10.1f}")
     results.append({"Model": name, "MAE": mae, "RMSE": rmse, "R2": r2, "MAE citations": mae_citations})
 
-# 5. Importância das features (Random Forest treinada com o grupo 1)
-importances = models["Random Forest"][-1].feature_importances_
+# 5. Importância das features (Gradient Boosting treinado com o grupo 1)
+importances = models["Gradient Boosting"][-1].feature_importances_
 width = max(len(name) for name in feature_names) + 3
-print("\nFeature importance (Random Forest):")
+print("\nFeature importance (Gradient Boosting):")
 for i in np.argsort(importances)[::-1]:
     print(f"  {feature_names[i]:<{width}}{importances[i]:.3f}")
 
-# 5b. Previsões da Random Forest para cada par investigador-artigo do teste (usadas pelo order.py)
-test_df["Predicted Citations"] = np.expm1(models["Random Forest"].predict(X_test)).round(1)
+# 5b. Previsões da Gradient Boosting para cada par investigador-artigo do teste (usadas pelo order.py)
+test_df["Predicted Citations"] = np.expm1(models["Gradient Boosting"].predict(X_test)).round(1)
 predictions = test_rows.merge(test_df[["PMID", "Predicted Citations"]], on="PMID")
 
 # 6. Gravar métricas e importâncias em results/, com data e hora no nome
